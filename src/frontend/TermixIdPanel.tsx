@@ -32,6 +32,7 @@ import {
   TextAreaField,
   TextField,
   useConfirm,
+  copyToClipboard,
 } from "@termix-ssh/plugin-sdk/ui";
 import type { TermixIdApi } from "./api";
 import type { LinkedStore } from "./linked-store";
@@ -54,7 +55,7 @@ function CopyField({ label, value }: { label: string; value: string }) {
   const [copied, setCopied] = useState(false);
   async function copy() {
     try {
-      await navigator.clipboard.writeText(value);
+      if (!(await copyToClipboard(value))) throw new Error();
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
